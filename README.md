@@ -1,5 +1,7 @@
 # Portfolio de Sasha Otero
 
+**[sashaotero.vercel.app](https://sashaotero.vercel.app)**
+
 Web personal en español e inglés. React, TypeScript, Vite, Tailwind CSS y Framer Motion.
 
 ```bash
@@ -26,8 +28,6 @@ npm run preview   # sirve dist/
 
 **Idioma:** se detecta por el navegador y se recuerda. Para compartir la web en un idioma concreto, añade `?lang=en` o `?lang=es`.
 
-## Desplegar en Vercel (plan gratuito)
+## Despliegue
 
-1. Sube esta carpeta a un repositorio de GitHub.
-2. En vercel.com, elige *Add New > Project* e importa el repositorio. Vercel detecta Vite y no hace falta configurar nada.
-3. Con el dominio definitivo, cambia `/og.png` en `index.html` por la URL completa (`https://tu-dominio/og.png`), porque LinkedIn y otras redes la necesitan así.
+Alojada en Vercel, plan gratuito. Para publicar cambios a mano: `npx vercel deploy --prod`.
