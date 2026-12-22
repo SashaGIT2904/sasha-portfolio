@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* Palette taken from the header of github.com/SashaGIT2904 */
+@theme {
+  --color-ink: #0b0f14;
+  --color-slab: #151b23;
+  --color-line: #2b333d;
+  --color-wire: #4a5461;
+  --color-mute: #9aa2ac;
+  --color-soft: #c9d1d9;
+  --color-paper: #f0f3f6;
+  --color-filament: #ff6a3d;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+body {
+  color: var(--color-soft);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-filament);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-filament);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@utility wide {
+  font-stretch: 125%;
+  font-weight: 620;
+  color: var(--color-paper);
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* A plate with visible print layers along its bottom edge, like the slabs in the GitHub header */
+@utility plate {
+  border: 1px solid var(--color-wire);
+  border-radius: 10px;
+  background: var(--color-slab);
+  box-shadow:
+    0 3px 0 -1px var(--color-ink),
+    0 4px 0 -1px var(--color-wire),
+    0 7px 0 -2px var(--color-ink),
+    0 8px 0 -2px var(--color-wire),
+    0 11px 0 -3px var(--color-ink),
+    0 12px 0 -3px var(--color-line);
+}
+
+/* Diagonal infill, shown where something has not been printed yet */
+@utility infill {
+  background-image:
+    repeating-linear-gradient(45deg, var(--color-line) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, var(--color-line) 0 1px, transparent 1px 16px);
+}
+
+.slider {
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: grab;
+}
+.slider:active {
+  cursor: grabbing;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-filament) var(--fill), var(--color-line) var(--fill));
+}
+.slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-filament) var(--fill), var(--color-line) var(--fill));
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 5px solid var(--color-ink);
+  background: var(--color-filament);
+  box-shadow: 0 0 0 1px var(--color-filament);
+}
+.slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 5px solid var(--color-ink);
+  background: var(--color-filament);
+  box-shadow: 0 0 0 1px var(--color-filament);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

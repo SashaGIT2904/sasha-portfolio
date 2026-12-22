@@ -1,0 +1,167 @@
+export const es = {
+  meta: {
+    title: "Sasha Otero, desarrollador Full Stack en Girona",
+    description:
+      "Portfolio de Sasha Otero, desarrollador Full Stack en Girona: React y TypeScript en el front, Python y Flask en el back, y tests en ambos lados.",
+  },
+  skip: "Saltar al contenido",
+  nav: {
+    label: "Principal",
+    menu: "Menú",
+    close: "Cerrar",
+    language: "Idioma",
+    about: "Sobre mí",
+    experience: "Experiencia",
+    projects: "Proyectos",
+    tools: "Tecnologías",
+    contact: "Contacto",
+  },
+  hero: {
+    role: "Desarrollador Full Stack en Girona",
+    pitch:
+      "Construyo productos web de principio a fin: React y TypeScript en el front, Python en el back y tests automatizados en ambos lados.",
+    goal: "Busco un puesto junior para 2027, en España o en el resto de Europa.",
+    cta: "Ver proyectos",
+    email: "Correo",
+    photoAlt: "Retrato de Sasha Otero, sonriendo, con jersey negro de cuello alto",
+  },
+  cv: "Descargar CV",
+  about: {
+    title: "Del frontend al backend, una visión completa del desarrollo",
+    body: [
+      "Soy Sasha Otero, desarrollador Full Stack con experiencia en el desarrollo de aplicaciones web y seis meses de prácticas en SocialPulse. He trabajado tanto en proyectos individuales como colaborativos, utilizando tecnologías como React, TypeScript, Python y Flask.",
+      "Disfruto entendiendo cómo funcionan las aplicaciones en su conjunto, resolviendo problemas y buscando soluciones eficientes, mantenibles y bien estructuradas.",
+      "Actualmente quiero ampliar mis conocimientos en inteligencia artificial aplicada al desarrollo de software y continuar mi formación con el Grado en Ingeniería Informática en modalidad online, compatible con mi desarrollo profesional.",
+      "Mi objetivo es incorporarme a un equipo donde pueda aportar, asumir nuevos retos y seguir creciendo como desarrollador.",
+    ],
+  },
+  skills: {
+    title: "Qué puedo aportar",
+    items: [
+      { name: "Frontend", text: "Interfaces con React, en JavaScript y TypeScript, que contemplan la carga, los errores y los datos vacíos." },
+      { name: "Backend", text: "Python con Flask y FastAPI, y bases de datos relacionales con PostgreSQL, modelos en SQLAlchemy y migraciones." },
+      { name: "APIs", text: "Diseño de APIs REST con paginación, autenticación JWT y permisos por usuario, y consumo de APIs externas." },
+      { name: "Testing", text: "Pytest en el back, Vitest y React Testing Library en el front, ejecutados en cada cambio con GitHub Actions." },
+      { name: "Resolución de problemas", text: "Busco la causa antes que el parche. En mi API, los duplicados los evita la base de datos aunque lleguen dos peticiones a la vez." },
+      { name: "Trabajo en equipo", text: "Sprints y pull requests en las prácticas, y código compartido con otras personas en Archer1 y MeetFit." },
+    ],
+  },
+  experience: {
+    title: "Experiencia y formación",
+    items: [
+      {
+        when: "2026, seis meses",
+        org: "SocialPulse",
+        role: "Full Stack Developer Intern",
+        text: "Desarrollo de front-end y back-end en un equipo organizado por sprints, con tests automatizados, integración continua y entregas mediante pull requests.",
+      },
+      {
+        when: "Febrero y marzo de 2026",
+        org: "Igrowker",
+        role: "Desarrollador Frontend en el proyecto Archer1",
+        text: "Una de las dos principales aportaciones al frontend de una aplicación agrícola, en React y TypeScript: registro, observaciones y resumen mensual, con diseño adaptado a tablet.",
+      },
+      {
+        when: "De octubre de 2023 a enero de 2024",
+        org: "KeepEyeOnBall",
+        role: "Programador Full Stack",
+        text: "Backend con PHP y Python para procesar y gestionar datos de alquileres en tiempo real, e integración entre el frontend y el backend.",
+      },
+    ],
+    educationTitle: "Formación",
+    education: [
+      { title: "Full Stack Developer", place: "4Geeks Academy", when: "2025" },
+      { title: "Grado Superior en Desarrollo de Aplicaciones Multiplataforma", place: "CEV, Madrid", when: "2020 - 2023" },
+    ],
+    languagesTitle: "Idiomas",
+    languages: [
+      { name: "Español", level: "Nativo" },
+      { name: "Catalán", level: "Nativo" },
+      { name: "Inglés", level: "C1" },
+      { name: "Francés", level: "A1" },
+    ],
+  },
+  projects: {
+    title: "Proyectos",
+    intro: "Dos en equipo y tres propios. Las capturas son de las aplicaciones en marcha, con datos de demostración.",
+    code: "Ver código en GitHub",
+    mine: "Mi parte",
+    decision: "Una decisión",
+    shots: "Capturas de",
+    archer: {
+      name: "Archer1",
+      kind: "Proyecto en equipo",
+      text: "Quien produce registra su actividad en el campo y el personal técnico añade observaciones sobre ella.",
+      mine: "El registro para los dos perfiles, las pantallas de observaciones y las del resumen mensual.",
+      shots: ["Elección de perfil", "Registro técnico", "Observaciones", "Resumen mensual"],
+    },
+    meetfit: {
+      name: "MeetFit",
+      kind: "Proyecto en equipo",
+      text: "Una aplicación para organizar actividades deportivas y apuntarse a las de otras personas.",
+      mine: "Inicio de sesión, registro y recuperación de contraseña, y los endpoints de usuario: cada persona solo puede modificar o borrar su propia cuenta.",
+      shots: ["Inicio de sesión", "Registro"],
+    },
+    flask: {
+      name: "FlaskStarWars",
+      kind: "API REST",
+      text: "Un catálogo público paginado y una lista privada de favoritos para cada persona, con autenticación JWT.",
+      decision:
+        "Los duplicados los impide una restricción de la base de datos. Comprobar primero e insertar después fallaría si llegasen dos peticiones a la vez.",
+      tests: "21 tests con Pytest",
+      caption: "Respuestas reales de la API ejecutada en local",
+      requests: "Peticiones de ejemplo",
+      steps: ["Listar planetas", "Guardar favorito", "Guardarlo otra vez", "Entrar sin token"],
+    },
+    blog: {
+      name: "BlogStarWars",
+      kind: "Aplicación React",
+      text: "Un explorador de personajes, planetas y vehículos que conserva los favoritos entre visitas y deja reintentar cuando falla la API pública.",
+      decision: "Context con un reducer en lugar de Redux: solo se comparte una lista.",
+      tests: "12 tests con Vitest",
+      shots: ["Personajes", "Detalle"],
+    },
+    contacts: {
+      name: "ContactList_API",
+      kind: "Aplicación React",
+      text: "Crea, edita y borra contactos guardados en una API REST, con validación y errores del servidor que se entienden.",
+      decision: "Todas las peticiones pasan por una función, así que los errores se tratan en un solo sitio.",
+      tests: "9 tests con Vitest",
+      shots: ["Lista de contactos"],
+    },
+  },
+  tools: {
+    title: "Tres capas y tests que las atraviesan",
+    layers: [
+      { name: "Interfaz", items: ["JavaScript", "TypeScript", "React", "HTML", "CSS"] },
+      { name: "API", items: ["Python", "Flask", "FastAPI", "PHP", "API REST", "JWT"] },
+      { name: "Datos", items: ["SQL", "PostgreSQL", "SQLAlchemy", "Alembic"] },
+      { name: "Calidad y entrega", items: ["Pytest", "Vitest", "React Testing Library", "Git", "GitHub Actions", "Docker"] },
+    ],
+    drawing: "Dibujo de tres capas apiladas, interfaz, API y datos, unidas por una línea naranja",
+  },
+  maker: {
+    title: "Fuera del código",
+    body: [
+      "Fuera de la programación, disfruto de la fabricación digital y la impresión 3D. Trabajo en proyectos de cosplay, réplicas y accesorios, combinando adaptación de modelos, escalado, ensamblaje y acabados manuales.",
+    ],
+    hint: "Mueve el control para imprimir el casco.",
+    layer: "Capa",
+    of: "de",
+    slider: "Capas impresas",
+    canvas: "Casco dibujado con curvas de nivel, como en un programa de laminado 3D",
+    note: "Modelo generado con código para esta web.",
+    gallery: "Piezas impresas en 3D",
+    enlarge: "Ampliar",
+    previous: "Anterior",
+    next: "Siguiente",
+  },
+  contact: {
+    title: "¿Hablamos?",
+    text: "Si buscas a alguien junior con ganas de aportar en todo el stack, escríbeme por correo o por LinkedIn.",
+  },
+  footer: "Diseñada y programada con React, TypeScript y Tailwind CSS.",
+  star: "Star Wars y sus imágenes pertenecen a Lucasfilm. Proyectos de aprendizaje sin ánimo de lucro.",
+};
+
+export type Content = typeof es;
