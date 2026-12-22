@@ -30,4 +30,4 @@ npm run preview   # sirve dist/
 
 ## Despliegue
 
-Alojada en Vercel, plan gratuito. Para publicar cambios a mano: `npx vercel deploy --prod`.
+Alojada en Vercel, plan gratuito. Cada cambio en la rama `main` se publica automáticamente.
