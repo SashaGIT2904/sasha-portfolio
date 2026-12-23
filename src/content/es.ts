@@ -64,7 +64,7 @@ export const es = {
       {
         when: "De octubre de 2023 a enero de 2024",
         org: "KeepEyeOnBall",
-        role: "Programador Full Stack",
+        role: "Full Stack Developer Intern, prácticas del Grado Superior",
         text: "Backend con PHP y Python para procesar y gestionar datos de alquileres en tiempo real, e integración entre el frontend y el backend.",
       },
     ],

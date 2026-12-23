@@ -66,7 +66,7 @@ export const en: Content = {
       {
         when: "October 2023 to January 2024",
         org: "KeepEyeOnBall",
-        role: "Full Stack Developer",
+        role: "Full Stack Developer Intern, as part of my Higher Vocational Diploma",
         text: "Back end with PHP and Python to process and manage rental data in real time, and integration between front end and back end.",
       },
     ],
