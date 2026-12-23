@@ -23,9 +23,9 @@ export default function App() {
         <Header />
         <main id="main">
           <Hero />
-          <About />
-          <Experience />
           <Projects />
+          <Experience />
+          <About />
           <Toolkit />
           <Maker />
           <Contact />

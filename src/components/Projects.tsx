@@ -5,8 +5,8 @@ import { Gallery } from "./Gallery";
 import { Stack } from "./ui";
 
 const files = {
-  archer: ["archer1-registro", "archer1-tecnico", "archer1-observaciones", "archer1-resumen"],
-  meetfit: ["meetfit-login", "meetfit-registro"],
+  archer: ["archer1-observaciones", "archer1-resumen", "archer1-registro", "archer1-tecnico"],
+  meetfit: ["meetfit-registro", "meetfit-login"],
   blog: ["databank-inicio", "databank-detalle"],
   contacts: ["contactos-lista"],
 };

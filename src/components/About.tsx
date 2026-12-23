@@ -12,17 +12,6 @@ export function About() {
           ))}
         </div>
       </div>
-      <div className="shell pb-20 md:pb-28">
-        <h3 className="wide text-2xl">{t.skills.title}</h3>
-        <dl className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-          {t.skills.items.map((skill) => (
-            <div key={skill.name}>
-              <dt className="text-lg font-semibold text-paper">{skill.name}</dt>
-              <dd className="mt-1.5 max-w-[28rem] text-pretty">{skill.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   );
 }

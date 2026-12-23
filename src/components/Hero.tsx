@@ -3,7 +3,7 @@ import { site } from "../config";
 import { useI18n } from "../i18n";
 import { ButtonLink } from "./ui";
 
-const PRINT = { duration: 2.6, ease: [0.45, 0, 0.35, 1] as const, delay: 0.25 };
+const PRINT = { duration: 0.9, ease: [0.45, 0, 0.35, 1] as const };
 
 /** The photo appears from the bottom up, like a piece on a print bed. */
 function PrintedPhoto({ alt }: { alt: string }) {
@@ -29,7 +29,7 @@ function PrintedPhoto({ alt }: { alt: string }) {
           className="absolute inset-x-[-14px] h-0.5 bg-filament"
           initial={{ top: "100%", opacity: 1 }}
           animate={{ top: "0%", opacity: 0 }}
-          transition={{ top: PRINT, opacity: { delay: PRINT.delay + PRINT.duration - 0.1, duration: 0.4 } }}
+          transition={{ top: PRINT, opacity: { delay: PRINT.duration - 0.1, duration: 0.1 } }}
         />
       )}
     </div>

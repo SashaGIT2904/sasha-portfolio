@@ -93,13 +93,23 @@ export function Toolkit() {
               <li
                 key={layer.name}
                 onMouseEnter={() => setActive(i)}
-                onClick={() => setActive(i)}
                 className="grid gap-x-6 border-b border-line py-5 last:border-0 sm:grid-cols-[7rem_1fr]"
               >
                 <h3 className={`text-lg font-semibold transition-colors ${active === i ? "text-filament" : "text-paper"}`}>
-                  {layer.name}
+                  <button
+                    type="button"
+                    aria-pressed={active === i}
+                    onClick={() => setActive(i)}
+                    onBlur={() => setActive(null)}
+                    className="-my-2 min-h-11 min-w-11 cursor-pointer py-2 text-left"
+                  >
+                    {layer.name}
+                  </button>
                 </h3>
-                <p className="text-lg text-pretty">{layer.items.join(", ")}</p>
+                <div>
+                  <p className="text-lg text-pretty">{layer.items.join(", ")}</p>
+                  <p className="mt-1 text-pretty text-mute">{layer.text}</p>
+                </div>
               </li>
             ))}
           </ul>

@@ -31,6 +31,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang;
     document.title = t.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.meta.description);
+    // Set here and not in index.html: a fixed canonical would tell search engines to ignore ?lang=en.
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    const hasLang = new URLSearchParams(location.search).has("lang");
+    canonical.href = `https://sashaotero.vercel.app/${hasLang ? `?lang=${lang}` : ""}`;
   }, [lang, t]);
 
   const setLang = (next: Lang) => {

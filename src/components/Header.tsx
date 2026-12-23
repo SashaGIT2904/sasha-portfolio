@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useI18n, type Lang } from "../i18n";
 
-const sections = ["about", "experience", "projects", "tools", "contact"] as const;
+const sections = ["projects", "experience", "about", "tools", "contact"] as const;
 
 function LanguageSwitch() {
   const { lang, setLang, t } = useI18n();
@@ -12,10 +12,10 @@ function LanguageSwitch() {
           key={code}
           type="button"
           lang={code}
-          aria-label={code === "es" ? "Español" : "English"}
+          aria-label={code === "es" ? "ES, español" : "EN, English"}
           aria-pressed={lang === code}
           onClick={() => setLang(code)}
-          className="h-9 min-w-10 cursor-pointer rounded-md px-2 text-sm font-semibold text-mute transition-colors hover:text-paper aria-pressed:bg-line aria-pressed:text-paper"
+          className="h-11 min-w-10 cursor-pointer rounded-md px-2 text-sm font-semibold text-mute transition-colors hover:text-paper aria-pressed:bg-line aria-pressed:text-paper"
         >
           {code.toUpperCase()}
         </button>
@@ -37,13 +37,13 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
-      <div className="shell flex h-16 items-center justify-between gap-6">
+      <div className="shell flex h-16 items-center justify-between gap-3">
         <a href="#top" className="wide flex h-11 shrink-0 items-center text-lg">
           Sasha Otero
         </a>
         <nav aria-label={t.nav.label} className="hidden gap-7 text-[0.9375rem] lg:flex">
           {sections.map((id) => (
-            <a key={id} href={`#${id}`} className="py-2 whitespace-nowrap text-mute transition-colors hover:text-paper">
+            <a key={id} href={`#${id}`} className="py-2.5 whitespace-nowrap text-mute transition-colors hover:text-paper">
               {t.nav[id]}
             </a>
           ))}
@@ -55,7 +55,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen(!open)}
-            className="h-11 cursor-pointer rounded-lg px-3 text-[0.9375rem] font-semibold text-paper lg:hidden"
+            className="h-11 min-w-11 cursor-pointer rounded-lg px-3 text-[0.9375rem] max-[359px]:px-0 font-semibold text-paper lg:hidden"
           >
             {open ? t.nav.close : t.nav.menu}
           </button>

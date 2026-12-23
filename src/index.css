@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+/* Arial scaled to Archivo's measurements, so the text does not move when the web font arrives */
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 100 549;
+  src: local("Arial"), local("Roboto");
+  size-adjust: 98.3%;
+  ascent-override: 89.5%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+  size-adjust: 94.6%;
+  ascent-override: 93%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
+/* Used by the "wide" headings */
+@font-face {
+  font-family: "Archivo Fallback Wide";
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold");
+  size-adjust: 122.4%;
+  ascent-override: 71.9%;
+  descent-override: 17.2%;
+  line-gap-override: 0%;
+}
+
 /* Palette taken from the header of github.com/SashaGIT2904 */
 @theme {
   --color-ink: #0b0f14;
@@ -10,7 +40,7 @@
   --color-soft: #c9d1d9;
   --color-paper: #f0f3f6;
   --color-filament: #ff6a3d;
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", "Archivo Fallback", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
@@ -44,6 +74,10 @@ body {
   line-height: 1.04;
   text-wrap: balance;
 }
+/* Kept out of the utility: one more property there makes Tailwind sort it before text-*, whose line-height would win */
+.wide {
+  font-family: "Archivo Variable", "Archivo Fallback Wide", system-ui, sans-serif;
+}
 @utility shell {
   width: 100%;
   max-width: 76rem;
@@ -74,7 +108,7 @@ body {
 
 .slider {
   appearance: none;
-  height: 28px;
+  height: 44px;
   background: transparent;
   cursor: grab;
 }
