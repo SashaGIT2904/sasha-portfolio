@@ -93,21 +93,26 @@ export const es = {
     flask: {
       name: "FlaskStarWars",
       kind: "API REST",
-      text: "Un catálogo público paginado y una lista privada de favoritos para cada persona, con autenticación JWT.",
+      text: "La parte de una aplicación que no se ve: ofrece un catálogo público de Star Wars y guarda una lista privada de favoritos para cada persona.",
       decision:
-        "Los duplicados los impide una restricción de la base de datos. Comprobar primero e insertar después fallaría si llegasen dos peticiones a la vez.",
+        "Que un favorito no se repita lo garantiza la base de datos, aunque lleguen dos peticiones a la vez. Comprobarlo solo en el código podría fallar.",
       tests: "21 tests con Pytest",
-      caption: "Respuestas reales de la API ejecutada en local",
+      caption: "Arriba, qué ocurre. Debajo, la respuesta real de la API ejecutada en local.",
       requests: "Peticiones de ejemplo",
-      steps: ["Listar planetas", "Guardar favorito", "Guardarlo otra vez", "Entrar sin token"],
+      steps: [
+        { name: "Ver el catálogo", result: "Catálogo entregado", text: "Es público. Los planetas llegan por páginas, aquí de dos en dos." },
+        { name: "Guardar un favorito", result: "Favorito guardado", text: "Alguien que ha iniciado sesión añade Tatooine a su lista privada." },
+        { name: "Repetirlo", result: "Duplicado evitado", text: "Intenta guardar Tatooine otra vez y la API avisa de que ya está en su lista." },
+        { name: "Entrar sin sesión", result: "Acceso protegido", text: "Sin iniciar sesión no se puede ver ninguna lista de favoritos." },
+      ],
     },
     blog: {
       name: "BlogStarWars",
       kind: "Aplicación React",
-      text: "Un explorador de personajes, planetas y vehículos que conserva los favoritos entre visitas y deja reintentar cuando falla la API pública.",
+      text: "Una web para explorar personajes, planetas y vehículos de Star Wars. Los favoritos se conservan entre visitas y, si falla la API pública, se puede reintentar.",
       decision: "Context con un reducer en lugar de Redux: solo se comparte una lista.",
       tests: "12 tests con Vitest",
-      shots: ["Personajes", "Detalle"],
+      shots: ["Personajes", "Planetas", "Favoritos", "Detalle"],
     },
     contacts: {
       name: "ContactList_API",

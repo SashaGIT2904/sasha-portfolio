@@ -95,21 +95,26 @@ export const en: Content = {
     flask: {
       name: "FlaskStarWars",
       kind: "REST API",
-      text: "A public, paginated catalogue and a private list of favourites for each user, with JWT authentication.",
+      text: "The part of an application you don't see: it serves a public Star Wars catalogue and keeps a private list of favourites for each person.",
       decision:
-        "A database constraint prevents duplicates. Checking first and inserting later would fail if two requests arrived together.",
+        "The database guarantees that a favourite is never repeated, even if two requests arrive at once. Checking only in the code could fail.",
       tests: "21 tests with Pytest",
-      caption: "Real responses from the API running locally",
+      caption: "Above, what happens. Below, the real response from the API running locally.",
       requests: "Example requests",
-      steps: ["List planets", "Save a favourite", "Save it again", "Enter with no token"],
+      steps: [
+        { name: "See the catalogue", result: "Catalogue delivered", text: "Anyone can browse it. Planets arrive in pages, two at a time here." },
+        { name: "Save a favourite", result: "Favourite saved", text: "Someone who has logged in adds Tatooine to their private list." },
+        { name: "Repeat it", result: "Duplicate prevented", text: "They try to save Tatooine again and the API replies that it is already on their list." },
+        { name: "Enter without logging in", result: "Access protected", text: "Without logging in, no list of favourites can be seen." },
+      ],
     },
     blog: {
       name: "BlogStarWars",
       kind: "React app",
-      text: "A browser for characters, planets and vehicles that keeps favourites between visits and lets you retry when the public API fails.",
+      text: "A website to explore Star Wars characters, planets and vehicles. Favourites are kept between visits and, if the public API fails, you can retry.",
       decision: "Context with a reducer instead of Redux: the only shared state is one list.",
       tests: "12 tests with Vitest",
-      shots: ["Characters", "Detail"],
+      shots: ["Characters", "Planets", "Favourites", "Detail"],
     },
     contacts: {
       name: "ContactList_API",

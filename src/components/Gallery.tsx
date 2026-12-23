@@ -1,11 +1,11 @@
 import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 
-type Props = { label: string; shots: { file: string; title: string }[]; sizes: string };
+type Props = { label: string; shots: { file: string; title: string }[]; sizes: string; thumbs?: boolean };
 
 const src = (file: string, w: number) => `/projects/${file}-${w}.webp`;
 
-export function Gallery({ label, shots, sizes }: Props) {
+export function Gallery({ label, shots, sizes, thumbs }: Props) {
   const [index, setIndex] = useState(0);
   const shot = shots[index];
   if (!shot) return null;
@@ -30,15 +30,25 @@ export function Gallery({ label, shots, sizes }: Props) {
         </AnimatePresence>
       </div>
       {shots.length > 1 && (
-        <div className="mt-6 flex flex-wrap gap-x-1 gap-y-1">
+        <div className={thumbs ? "mt-6 grid grid-cols-2 gap-2 min-[380px]:grid-cols-4 md:gap-3" : "mt-6 flex flex-wrap gap-x-1 gap-y-1"}>
           {shots.map((s, i) => (
             <button
               key={s.file}
               type="button"
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
-              className="min-h-11 cursor-pointer rounded-lg px-3 text-[0.9375rem] text-mute transition-colors hover:text-paper aria-pressed:bg-slab aria-pressed:text-paper"
+              className={`group min-h-11 cursor-pointer rounded-lg text-[0.9375rem] text-mute transition-colors hover:text-paper aria-pressed:text-paper ${thumbs ? "" : "px-3 aria-pressed:bg-slab"}`}
             >
+              {thumbs && (
+                <img
+                  src={src(s.file, 800)}
+                  alt=""
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                  className="mb-1.5 aspect-[16/10] w-full rounded-lg border border-line object-cover opacity-70 transition group-hover:opacity-100 group-aria-pressed:border-filament group-aria-pressed:opacity-100"
+                />
+              )}
               {s.title}
             </button>
           ))}

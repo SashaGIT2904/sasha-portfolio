@@ -7,12 +7,11 @@ import { Stack } from "./ui";
 const files = {
   archer: ["archer1-observaciones", "archer1-resumen", "archer1-registro", "archer1-tecnico"],
   meetfit: ["meetfit-registro", "meetfit-login"],
-  blog: ["databank-inicio", "databank-detalle"],
+  blog: ["databank-inicio", "databank-planetas", "databank-favoritos", "databank-detalle"],
   contacts: ["contactos-lista"],
 };
 
 const WIDE = "(min-width: 1024px) 700px, 92vw";
-const HALF = "(min-width: 768px) 560px, 92vw";
 
 type InfoProps = {
   name: string;
@@ -103,20 +102,20 @@ export function Projects() {
             />
           </Row>
 
-          <div className="grid gap-x-14 gap-y-24 md:grid-cols-2">
-            {(["blog", "contacts"] as const).map((key) => (
-              <article key={key} className="flex min-w-0 flex-col gap-8">
-                <Info
-                  {...p[key]}
-                  noteTitle={p.decision}
-                  note={p[key].decision}
-                  stack={["React", "React Router", "Vite", "Vitest"]}
-                  repo={key === "blog" ? "SashaGIT2904/BlogStarWars" : "SashaGIT2904/ContactList_API"}
-                />
-                <Gallery label={`${p.shots} ${p[key].name}`} shots={shots(key)} sizes={HALF} />
-              </article>
-            ))}
-          </div>
+          {(["blog", "contacts"] as const).map((key) => (
+            <Row
+              key={key}
+              media={<Gallery label={`${p.shots} ${p[key].name}`} shots={shots(key)} sizes={WIDE} thumbs={key === "blog"} />}
+            >
+              <Info
+                {...p[key]}
+                noteTitle={p.decision}
+                note={p[key].decision}
+                stack={["React", "React Router", "Vite", "Vitest"]}
+                repo={key === "blog" ? "SashaGIT2904/BlogStarWars" : "SashaGIT2904/ContactList_API"}
+              />
+            </Row>
+          ))}
         </div>
       </div>
     </section>
